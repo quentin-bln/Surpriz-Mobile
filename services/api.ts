@@ -1,7 +1,9 @@
 import axios from 'axios';
 
+const API_URL = process.env.EXPO_PUBLIC_API_URL;
+
 const api = axios.create({
-    baseURL: 'http://10.109.34.124:8000/api/v1',
+    baseURL: API_URL,
     timeout: 5000,
     headers: {'Content-Type': 'application/json'}
 });
