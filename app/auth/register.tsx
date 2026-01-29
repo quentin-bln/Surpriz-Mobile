@@ -13,7 +13,7 @@ import {
     useColorScheme
 } from 'react-native';
 
-import { authenticate } from '@/app/api/authenticate';
+import { login } from '@/app/api/authenticate';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Colors } from '@/constants/theme';
@@ -36,7 +36,7 @@ export default function LoginScreen() {
         setIsLoginLoading(true);
 
         try {
-            const response = await authenticate(email, password);
+            const response = await login(email, password);
 
             console.log("Token reçu :", response.token);
 
@@ -69,7 +69,7 @@ export default function LoginScreen() {
                         Surpriz
                     </Text>
                     <Text style={[styles.subtitle, { color: activeColors.icon }]}>
-                        {t('authenticate.title')}
+                        {t('login.title')}
                     </Text>
 
 

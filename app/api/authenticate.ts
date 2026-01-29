@@ -8,7 +8,7 @@ interface LoginResponse {
     user?: any;
 }
 
-export const authenticate = async (email: string, password: string) => {
+export const login = async (email: string, password: string) => {
     try {
         const response = await api.post<LoginResponse>('/login', {
             email: email,
