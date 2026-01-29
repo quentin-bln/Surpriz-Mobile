@@ -1,4 +1,7 @@
 import React, { useState } from 'react';
+import { router } from 'expo-router';
+import { t } from '@/lang';
+
 import {
     View,
     Text,
@@ -11,7 +14,7 @@ import {
     useColorScheme
 } from 'react-native';
 
-import { loginUser } from '@/services/api';
+import { login } from '@/app/api/login';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Colors } from '@/constants/theme';
@@ -22,7 +25,8 @@ export default function LoginScreen() {
 
     const [email, setEmail] = useState<string>('');
     const [password, setPassword] = useState<string>('');
-    const [isLoading, setIsLoading] = useState<boolean>(false);
+    const [isLoginLoading, setIsLoginLoading] = useState<boolean>(false);
+    const [isRegisterLoading, setIsRegisterLoading] = useState<boolean>(false);
 
     const handleLogin = async () => {
         if (!email || !password) {
@@ -30,10 +34,10 @@ export default function LoginScreen() {
             return;
         }
 
-        setIsLoading(true);
+        setIsLoginLoading(true);
 
         try {
-            const response = await loginUser(email, password);
+            const response = await login(email, password);
 
             console.log("Token reçu :", response.token);
 
@@ -42,9 +46,17 @@ export default function LoginScreen() {
         } catch (error: any) {
             Alert.alert("Erreur de connexion", error.message);
         } finally {
-            setIsLoading(false);
+            setIsLoginLoading(false);
         }
     };
+
+    const handleRegister = async () => {
+        setIsRegisterLoading(true);
+
+        router.replace('/auth/register');
+
+        setIsRegisterLoading(false);
+    }
 
     const dismissKeyboard = () => Keyboard.dismiss();
 
@@ -57,15 +69,15 @@ export default function LoginScreen() {
                 <View style={styles.innerContainer}>
 
                     <Text style={[styles.title, { color: activeColors.text }]}>
-                        Bienvenue
+                        Surpriz
                     </Text>
                     <Text style={[styles.subtitle, { color: activeColors.icon }]}>
-                        Connectez-vous pour continuer
+                        {t('login.title')}
                     </Text>
 
                     <View style={styles.form}>
                         <Input
-                            label="Email"
+                            label={t('common.email')}
                             placeholder="ex: eve.holt@reqres.in"
                             value={email}
                             onChangeText={setEmail}
@@ -75,18 +87,25 @@ export default function LoginScreen() {
                         />
 
                         <Input
-                            label="Mot de passe"
-                            placeholder="Votre mot de passe"
+                            label={t('common.password')}
+                            placeholder={t('common.ex_password')}
                             value={password}
                             onChangeText={setPassword}
                             secureTextEntry
                         />
 
                         <Button
-                            title="Se connecter"
+                            title={t('login.button')}
                             onPress={handleLogin}
-                            isLoading={isLoading}
+                            isLoading={isLoginLoading}
                             style={styles.loginButton}
+                        />
+
+                        <Button
+                            title={t('register.button')}
+                            onPress={handleRegister}
+                            isLoading={isRegisterLoading}
+                            style={styles.registerButton}
                         />
                     </View>
 
@@ -118,6 +137,9 @@ const styles = StyleSheet.create({
         width: '100%',
     },
     loginButton: {
+        marginTop: 16,
+    },
+    registerButton: {
         marginTop: 16,
     }
 });
