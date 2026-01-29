@@ -44,9 +44,6 @@ export default function LoginScreen() {
             console.log("Token reçu :", response.token);
             await setAuthToken(response.token);
 
-            const verif = await SecureStore.getItemAsync('user_jwt_token');
-            console.log("🔍 VÉRIFICATION :", verif);
-
             // router.replace('/views/wishlist');
 
             Alert.alert("Succès", `Connecté ! Token: ${response.token}`);
