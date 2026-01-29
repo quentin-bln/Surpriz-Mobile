@@ -98,10 +98,10 @@
 // });
 import React from 'react';
 
-import LoginScreen from '../../screens/login';
+import LoginView from '../auth/login';
 
 export default function Index() {
   return (
-      <LoginScreen />
+      <LoginView />
   );
 }
