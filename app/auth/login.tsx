@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import { router } from 'expo-router';
 import { t } from '@/lang';
 
+import * as SecureStore from 'expo-secure-store';
+
 import {
     View,
     Text,
@@ -14,7 +16,7 @@ import {
     useColorScheme
 } from 'react-native';
 
-import { login } from '@/app/api/login';
+import {authenticate, setAuthToken} from '@/app/api/authenticate';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Colors } from '@/constants/theme';
@@ -22,8 +24,8 @@ import { Colors } from '@/constants/theme';
 export default function LoginScreen() {
     const colorScheme = useColorScheme();
     const activeColors = Colors[colorScheme ?? 'light'];
-
     const [email, setEmail] = useState<string>('');
+
     const [password, setPassword] = useState<string>('');
     const [isLoginLoading, setIsLoginLoading] = useState<boolean>(false);
     const [isRegisterLoading, setIsRegisterLoading] = useState<boolean>(false);
@@ -37,9 +39,15 @@ export default function LoginScreen() {
         setIsLoginLoading(true);
 
         try {
-            const response = await login(email, password);
+            const response = await authenticate(email, password);
 
             console.log("Token reçu :", response.token);
+            await setAuthToken(response.token);
+
+            const verif = await SecureStore.getItemAsync('user_jwt_token');
+            console.log("🔍 VÉRIFICATION :", verif);
+
+            router.replace('/views/wishlist');
 
             Alert.alert("Succès", `Connecté ! Token: ${response.token}`);
 
@@ -72,7 +80,7 @@ export default function LoginScreen() {
                         Surpriz
                     </Text>
                     <Text style={[styles.subtitle, { color: activeColors.icon }]}>
-                        {t('login.title')}
+                        {t('authenticate.title')}
                     </Text>
 
                     <View style={styles.form}>
@@ -95,7 +103,7 @@ export default function LoginScreen() {
                         />
 
                         <Button
-                            title={t('login.button')}
+                            title={t('authenticate.button')}
                             onPress={handleLogin}
                             isLoading={isLoginLoading}
                             style={styles.loginButton}

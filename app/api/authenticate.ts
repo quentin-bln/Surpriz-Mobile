@@ -1,11 +1,14 @@
 import api from '@/services/api';
+import * as SecureStore from 'expo-secure-store';
+
+const TOKEN_KEY = 'user_jwt_token';
 
 interface LoginResponse {
     token: string;
     user?: any;
 }
 
-export const login = async (email: string, password: string) => {
+export const authenticate = async (email: string, password: string) => {
     try {
         const response = await api.post<LoginResponse>('/login', {
             email: email,
@@ -21,6 +24,10 @@ export const login = async (email: string, password: string) => {
             throw new Error("An unexpected error occurred: " + error.message);
         }
     }
+};
+
+export const setAuthToken = async (token: string) => {
+    await SecureStore.setItemAsync(TOKEN_KEY, token);
 };
 
 export const register = async (firstname: string, lastname: string, email: string, password: string) => {
