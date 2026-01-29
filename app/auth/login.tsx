@@ -20,6 +20,7 @@ import {login, setAuthToken} from '@/app/api/authenticate';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Colors } from '@/constants/theme';
+import {json} from "node:stream/consumers";
 
 export default function LoginScreen() {
     const colorScheme = useColorScheme();
@@ -32,7 +33,7 @@ export default function LoginScreen() {
 
     const handleLogin = async () => {
         if (!email || !password) {
-            Alert.alert("Champs manquants", "Veuillez remplir l'email et le mot de passe.");
+            Alert.alert(t('login.alert_title'), t('login.alert_message'));
             return;
         }
 
@@ -45,7 +46,7 @@ export default function LoginScreen() {
             await setAuthToken(response.token);
 
             const verif = await SecureStore.getItemAsync('user_jwt_token');
-            console.log("🔍 VÉRIFICATION :", verif);
+            console.log("Check :", verif);
 
             // router.replace('/views/wishlist');
 
@@ -99,6 +100,7 @@ export default function LoginScreen() {
                             placeholder={t('common.ex_password')}
                             value={password}
                             onChangeText={setPassword}
+                            autoCapitalize="none"
                             secureTextEntry
                         />
 
@@ -149,5 +151,8 @@ const styles = StyleSheet.create({
     },
     registerButton: {
         marginTop: 16,
+        backgroundColor: 'transparent',
+        borderWidth: 1,
+        borderColor: '#000',
     }
 });
