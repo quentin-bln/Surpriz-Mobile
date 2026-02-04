@@ -17,10 +17,32 @@ export default function TabLayout() {
         tabBarButton: HapticTab,
       }}>
         <Tabs.Screen
-            name="explore"
+            name="wishlist/index"
             options={{
-                title: 'Explore',
+                title: 'Wishlist',
                 tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
+            }}
+        />
+        <Tabs.Screen
+            name="settings/profile"
+            options={{
+                title: 'Profile',
+                tabBarIcon: ({ color }) => <IconSymbol size={28} name="person" color={color} />,
+            }}
+        />
+
+        <Tabs.Screen
+            name="index"
+            options={{
+                href: null,
+                headerShown: false
+            }}
+        />
+        <Tabs.Screen
+            name="gift"
+            options={{
+                href: null,
+                headerShown: false
             }}
         />
     </Tabs>

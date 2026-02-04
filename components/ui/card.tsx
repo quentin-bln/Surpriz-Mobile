@@ -1,0 +1,153 @@
+import React, { useRef } from 'react';
+import {
+    View,
+    Text,
+    StyleSheet,
+    TouchableOpacity,
+    Alert,
+    Dimensions
+} from 'react-native';
+import Swipeable, { SwipeableMethods } from 'react-native-gesture-handler/ReanimatedSwipeable';
+import { Ionicons } from '@expo/vector-icons';
+import { t } from '@/lang';
+
+const SCREEN_WIDTH = Dimensions.get('window').width;
+const ACTION_WIDTH = SCREEN_WIDTH * 0.30;
+
+interface CardProps {
+    title: string;
+    subtitle?: string | React.ReactNode;
+
+    onEdit?: () => void;
+    onDelete?: () => void;
+}
+
+export default function Card({title, subtitle, onEdit, onDelete,}: CardProps) {
+    const swipeableRef = useRef<SwipeableMethods>(null);
+
+    const renderRightActions = () => {
+        return (
+            <View style={[styles.rightActionContainer, { width: ACTION_WIDTH }]}>
+                <Ionicons name="trash-outline" size={28} color="#dd2c00" />
+            </View>
+        );
+    };
+
+    const handleSwipeOpen = () => {
+        if (!onDelete) return;
+
+        Alert.alert(
+            t('common.delete'),
+            t('common.confirm_delete') + title + " ?",
+            [
+                {
+                    text: t('common.cancel'),
+                    onPress: () => {
+                        swipeableRef.current?.close();
+                    }
+                },
+                {
+                    text: t('common.delete'),
+                    onPress: () => {
+                        onDelete();
+                    }
+                }
+            ]
+        );
+    };
+
+    const CardContent = (
+        <View style={[styles.card]}>
+            <View style={styles.header}>
+
+                <View style={styles.infoContainer}>
+                    <Text style={[styles.title]} numberOfLines={1}>
+                        {title}
+                    </Text>
+
+                    {typeof subtitle === 'string' ? (
+                        <Text style={styles.subtitle}>{subtitle}</Text>) : (subtitle)}
+                </View>
+
+                <View style={styles.actionsContainer}>
+
+                    {onEdit && (
+                        <TouchableOpacity onPress={onEdit} style={[styles.iconButton, styles.editButton]}>
+                            <Ionicons name="pencil" size={18} color="#FFF" />
+                        </TouchableOpacity>
+                    )}
+                </View>
+            </View>
+        </View>
+    );
+
+    if (!onDelete) {
+        return CardContent;
+    }
+
+    return (
+        <Swipeable
+            ref={swipeableRef}
+            renderRightActions={renderRightActions}
+            onSwipeableOpen={handleSwipeOpen}
+            overshootRight={false}
+        >
+            { CardContent }
+        </Swipeable>
+    );
+}
+
+const styles = StyleSheet.create({
+    card: {
+        backgroundColor: '#FFF',
+        borderRadius: 12,
+        padding: 16,
+        marginVertical: 8,
+        shadowColor: "#000",
+        shadowOffset: { width: 0, height: 2 },
+        shadowOpacity: 0.1,
+        shadowRadius: 4,
+        elevation: 3,
+    },
+    header: {
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        alignItems: 'center',
+    },
+    infoContainer: {
+        flex: 1,
+        marginRight: 10,
+        justifyContent: 'center',
+    },
+    title: {
+        fontSize: 16,
+        fontWeight: 'bold',
+        color: '#1A1A1A',
+        marginBottom: 4,
+    },
+    subtitle: {
+        fontSize: 14,
+        color: '#666',
+    },
+    actionsContainer: {
+        flexDirection: 'row',
+        gap: 8,
+        alignItems: 'center',
+    },
+    iconButton: {
+        width: 36,
+        height: 36,
+        borderRadius: 8,
+        justifyContent: 'center',
+        alignItems: 'center',
+    },
+    editButton: {
+        backgroundColor: '#3498db',
+    },
+    rightActionContainer: {
+        backgroundColor: 'transparent',
+        justifyContent: 'center',
+        alignItems: 'center',
+        marginBottom: 12,
+    },
+});

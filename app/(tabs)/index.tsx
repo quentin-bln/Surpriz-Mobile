@@ -98,7 +98,7 @@
 // });
 import React from 'react';
 
-import LoginView from '../auth/login';
+import LoginView from '../(auth)/login';
 
 export default function Index() {
   return (
