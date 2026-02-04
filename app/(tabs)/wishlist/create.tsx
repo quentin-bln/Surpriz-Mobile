@@ -1,0 +1,125 @@
+import React, { useState, useEffect } from 'react';
+import { View, Text, StyleSheet, Switch, ScrollView, Alert, Platform, TouchableOpacity } from 'react-native';
+import { router } from 'expo-router';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { Picker } from '@react-native-picker/picker';
+import DateTimePicker from '@react-native-community/datetimepicker';
+
+import { Input } from '@/components/ui/input';
+import { Button } from '@/components/ui/button';
+import { createWishlist, getWishlistTypes, getCurrentUser } from '@/api/wishlist';
+import { t } from "@/lang";
+
+export default function CreateWishlist() {
+    const [title, setTitle] = useState('');
+    const [description, setDescription] = useState('');
+    const [date, setDate] = useState(new Date());
+    const [showDatePicker, setShowDatePicker] = useState(false);
+    const [isPrivate, setIsPrivate] = useState(false);
+
+    // Données techniques
+    const [types, setTypes] = useState<any[]>([]);
+    const [selectedTypeId, setSelectedTypeId] = useState<number | null>(null);
+    const [userUuid, setUserUuid] = useState<string | null>(null);
+
+    useEffect(() => {
+        const initData = async () => {
+            try {
+                const [typesData, userData] = await Promise.all([getWishlistTypes(), getCurrentUser()]);
+                setTypes(typesData);
+                if (typesData.length > 0) setSelectedTypeId(typesData[0].id);
+                if (userData) setUserUuid(userData.uuid);
+            } catch (e) { console.log(e); }
+        };
+        initData();
+    }, []);
+
+    const handleSubmit = async () => {
+        try {
+            await createWishlist({
+                title,
+                description,
+                event_date: date.toISOString().split('T')[0],
+                is_private: isPrivate,
+                type_id: String(selectedTypeId),
+                user_uuid: userUuid,
+                is_surprise: false
+            });
+            router.back();
+        } catch (error) {
+            Alert.alert("Erreur", "Vérifiez que tous les champs sont remplis.");
+        }
+    };
+
+    return (
+        <SafeAreaView style={{ flex: 1, backgroundColor: '#F3F4F6' }}>
+            <ScrollView contentContainerStyle={{ padding: 20 }}>
+
+                <Text style={styles.mainTitle}>{t('wishlist.details')}</Text>
+
+                <View style={styles.card}>
+
+                    <Input
+                        label="Titre de la liste"
+                        placeholder="Ex: Mon Anniversaire"
+                        value={title}
+                        onChangeText={setTitle}
+                    />
+
+                    <Text style={styles.label}>Type dévénement</Text>
+                    <View style={styles.pickerBox}>
+                        <Picker selectedValue={selectedTypeId} onValueChange={setSelectedTypeId}>
+                            {types.map(t => <Picker.Item key={t.id} label={t.name} value={t.id} />)}
+                        </Picker>
+                    </View>
+
+                    <Input
+                        label="Description"
+                        placeholder="Quel est l'objectif de cette liste ?"
+                        value={description}
+                        onChangeText={setDescription}
+                        multiline
+                    />
+
+                    <Text style={styles.label}>Date de lévénement</Text>
+                    <TouchableOpacity style={styles.dateBtn} onPress={() => setShowDatePicker(true)}>
+                        <Text>{date.toLocaleDateString()}</Text>
+                    </TouchableOpacity>
+
+                    {showDatePicker && (
+                        <DateTimePicker
+                            value={date} mode="date"
+                            display={Platform.OS === 'ios' ? 'spinner' : 'default'}
+                            onChange={(e, d) => { setShowDatePicker(Platform.OS === 'ios'); if(d) setDate(d); }}
+                        />
+                    )}
+
+                    <View style={styles.switchRow}>
+                        <View style={{flex: 1, marginRight: 10}}>
+                            <Text style={styles.switchLabel}>Liste Privée</Text>
+                            <Text style={styles.switchDesc}>
+                                {isPrivate ? "Visible uniquement par vous ou invités." : "Visible n'importe qui possédant le lien."}
+                            </Text>
+                        </View>
+                        <Switch value={isPrivate} onValueChange={setIsPrivate} trackColor={{false: "#E5E7EB", true: "#3498db"}} />
+                    </View>
+
+                    <Button title="Créer la liste" onPress={handleSubmit} style={{marginTop: 10}} />
+                </View>
+
+            </ScrollView>
+        </SafeAreaView>
+    );
+}
+
+const styles = StyleSheet.create({
+    card: { backgroundColor: '#FFF', borderRadius: 12, padding: 20 },
+    mainTitle: { fontSize: 28, fontWeight: 'bold', marginBottom: 20, color: '#000' },
+    label: { marginBottom: 8, fontWeight: '600', fontSize: 14, color: '#1F2937' },
+    pickerBox: { borderWidth: 1, borderColor: '#E5E7EB', borderRadius: 8, marginBottom: 15, backgroundColor: '#F9FAFB' },
+    dateBtn: { padding: 15, backgroundColor: '#F9FAFB', borderWidth: 1, borderColor: '#E5E7EB', borderRadius: 8, marginBottom: 15 },
+
+    switchRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20, marginTop: 10 },
+    switchLabel: { fontWeight: '600', fontSize: 16, marginBottom: 2 },
+    switchDesc: { fontSize: 12, color: '#6B7280' }
+});

@@ -23,5 +23,25 @@ export default {
 
         alert_title:'Missing fields',
         alert_message:'Please fill in the missing fields.',
+    },
+    response: {
+        not_authenticated:'Not authenticated'
+    },
+    wishlist: {
+        wishlist:'Wishlist',
+        my_wishlists:'My wishlists',
+        shared:'Shared with me',
+        private:'Private',
+        public:'Public',
+        unknow:'Unknow',
+        by:'By',
+        details:'Wishlist details'
+    },
+    navigation: {
+        back:'Back'
+    },
+    gift: {
+        gifts:'Gifts'
     }
+
 };

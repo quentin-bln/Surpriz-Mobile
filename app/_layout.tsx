@@ -14,11 +14,11 @@ export default function RootLayout() {
 
   return (
     <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-          <Stack.Screen name="auth/login" options={{ headerShown: false }} />
-        {/*<Stack.Screen name="(tabs)/index" options={{ headerShown: false }} />*/}
-        {/*<Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />*/}
-      </Stack>
+        <Stack screenOptions={{ headerShown: false }}>
+            <Stack.Screen name="(auth)/login" />
+            <Stack.Screen name="(auth)/register" />
+            <Stack.Screen name="(tabs)" />
+        </Stack>
       <StatusBar style="auto" />
     </ThemeProvider>
   );

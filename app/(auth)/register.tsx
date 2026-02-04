@@ -1,8 +1,5 @@
 import React, { useState } from 'react';
-import { router } from 'expo-router';
 import { t } from '@/lang';
-
-import * as SecureStore from 'expo-secure-store';
 
 import {
     View,
@@ -16,39 +13,41 @@ import {
     useColorScheme
 } from 'react-native';
 
-import {login, setAuthToken} from '@/app/api/authenticate';
+import {register, setAuthToken} from '@/api/authenticate';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Colors } from '@/constants/theme';
-import {json} from "node:stream/consumers";
+import {router} from "expo-router";
+import * as SecureStore from "expo-secure-store";
 
 export default function LoginScreen() {
     const colorScheme = useColorScheme();
     const activeColors = Colors[colorScheme ?? 'light'];
 
+    const [firstname, setFirstname] = useState<string>('');
+    const [lastname, setLastname] = useState<string>('');
     const [email, setEmail] = useState<string>('');
     const [password, setPassword] = useState<string>('');
+    const [c_password, setCPassword] = useState<string>('');
     const [isLoginLoading, setIsLoginLoading] = useState<boolean>(false);
     const [isRegisterLoading, setIsRegisterLoading] = useState<boolean>(false);
 
-    const handleLogin = async () => {
-        if (!email || !password) {
-            Alert.alert(t('login.alert_title'), t('login.alert_message'));
+    const handleRegister = async () => {
+        if (!firstname || !lastname || !email || !password || !c_password) {
+            Alert.alert("{t('register.alert_title')}", "{t('register.alert_message')}");
             return;
         }
 
         setIsLoginLoading(true);
 
         try {
-            const response = await login(email, password);
+            const response = await register(firstname, lastname, email, password, c_password);
 
             console.log("Token reçu :", response.token);
             await setAuthToken(response.token);
 
             const verif = await SecureStore.getItemAsync('user_jwt_token');
             console.log("Check :", verif);
-
-            // router.replace('/views/wishlist');
 
             Alert.alert("Succès", `Connecté ! Token: ${response.token}`);
 
@@ -57,15 +56,15 @@ export default function LoginScreen() {
         } finally {
             setIsLoginLoading(false);
         }
-    };
+    }
 
-    const handleRegister = async () => {
+    const handleLogin = async () => {
         setIsRegisterLoading(true);
 
-        router.replace('/auth/register');
+        router.replace('/auth/login');
 
         setIsRegisterLoading(false);
-    }
+    };
 
     const dismissKeyboard = () => Keyboard.dismiss();
 
@@ -81,10 +80,26 @@ export default function LoginScreen() {
                         Surpriz
                     </Text>
                     <Text style={[styles.subtitle, { color: activeColors.icon }]}>
-                        {t('login.title')}
+                        {t('register.title')}
                     </Text>
 
                     <View style={styles.form}>
+                        <Input
+                            label={t('common.firstname')}
+                            placeholder={t('common.ex_firstname')}
+                            value={firstname}
+                            onChangeText={setFirstname}
+                            autoCorrect={false}
+                        />
+
+                        <Input
+                            label={t('common.lastname')}
+                            placeholder={t('common.ex_lastname')}
+                            value={lastname}
+                            onChangeText={setLastname}
+                            autoCorrect={false}
+                        />
+
                         <Input
                             label={t('common.email')}
                             placeholder="ex: eve.holt@reqres.in"
@@ -104,21 +119,29 @@ export default function LoginScreen() {
                             secureTextEntry
                         />
 
-                        <Button
-                            title={t('login.button')}
-                            onPress={handleLogin}
-                            isLoading={isLoginLoading}
-                            style={styles.loginButton}
+                        <Input
+                            label={t('common.password')}
+                            placeholder={t('common.ex_password')}
+                            value={c_password}
+                            onChangeText={setCPassword}
+                            autoCapitalize="none"
+                            secureTextEntry
                         />
 
                         <Button
                             title={t('register.button')}
                             onPress={handleRegister}
-                            isLoading={isRegisterLoading}
+                            isLoading={isLoginLoading}
                             style={styles.registerButton}
                         />
-                    </View>
 
+                        <Button
+                            title={t('login.button')}
+                            onPress={handleLogin}
+                            isLoading={isRegisterLoading}
+                            style={styles.loginButton}
+                        />
+                    </View>
                 </View>
             </KeyboardAvoidingView>
         </TouchableWithoutFeedback>
@@ -146,10 +169,10 @@ const styles = StyleSheet.create({
     form: {
         width: '100%',
     },
-    loginButton: {
+    registerButton: {
         marginTop: 16,
     },
-    registerButton: {
+    loginButton: {
         marginTop: 16,
         backgroundColor: 'transparent',
         borderWidth: 1,

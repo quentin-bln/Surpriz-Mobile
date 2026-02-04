@@ -1,5 +1,5 @@
 export default {
-    common:{
+    common: {
         welcome: "Bienvenue",
 
         firstname: 'Prénom',
@@ -23,5 +23,24 @@ export default {
 
         alert_title:'Champs manquants',
         alert_message:'Veuillez remplir les champs manquants.',
+    },
+    response: {
+        not_authenticated:'Non connecté'
+    },
+    wishlist: {
+        wishlist:'Liste de souhaits',
+        my_wishlists:'Mes listes de souhaits',
+        shared:'Partagées avec moi',
+        private:'Privée',
+        public:'Publique',
+        unknow:'Inconnu',
+        by:'Par',
+        details:'Détails de la liste de souhaits'
+    },
+    navigation: {
+        back:'Retour'
+    },
+    gift: {
+        gifts:'Cadeaux'
     }
 };
