@@ -1,5 +1,13 @@
 export default {
-    common: {
+    common:{
+        show: 'Détails',
+        create: 'Créer',
+        edit: 'Modifier',
+        delete: 'Supprimer',
+        confirm_delete: 'Es-tu sûr de vouloir supprimer ',
+        validate: 'Valider',
+        cancel: 'Annuler',
+
         welcome: "Bienvenue",
 
         firstname: 'Prénom',
@@ -8,7 +16,16 @@ export default {
         ex_lastname: 'Dupond',
         email: "Email",
         password: "Mot de passe",
-        ex_password: "Votre mot de passe"
+        ex_password: "Votre mot de passe",
+
+        loading: 'Chargement...',
+
+        name: 'Nom',
+        description: 'Description',
+        estimated_price: 'Prix',
+        url: 'Url',
+        image_path: 'Chemin de l\'image',
+        desire_level: 'Désire',
     },
     login: {
         title: "Connexion",
@@ -41,6 +58,11 @@ export default {
         back:'Retour'
     },
     gift: {
+        no_gift_title: 'Pas de cadeau pour le moment',
+        no_gift_message: 'Commencez par ajouter des idées à cette liste !',
         gifts:'Cadeaux'
+    },
+    api: {
+        token_alert: 'Aucun token trouvé, utilisateur non connecté.',
     }
 };

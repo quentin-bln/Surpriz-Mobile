@@ -31,7 +31,7 @@ export const setAuthToken = async (token: string) => {
     await SecureStore.setItemAsync(TOKEN_KEY, token);
 };
 
-export const register = async (firstname: string, lastname: string, email: string, password: string, c_password: string) => {
+export const register = async (firstname: string, lastname: string, email: string, password: string, c_password:string) => {
     try {
         const response = await api.post<LoginResponse>('/register', {
            firstname: firstname,

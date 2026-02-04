@@ -23,12 +23,12 @@ import { Button } from '@/components/ui/button';
 import { Colors } from '@/constants/theme';
 
 
-export default function LoginScreen() {
+export default function LoginView() {
     const colorScheme = useColorScheme();
     const activeColors = Colors[colorScheme ?? 'light'];
 
-    const [email, setEmail] = useState<string>('');
-    const [password, setPassword] = useState<string>('');
+    const [email, setEmail] = useState<string>('d.john@surpriz.fr');
+    const [password, setPassword] = useState<string>('password');
     const [isLoginLoading, setIsLoginLoading] = useState<boolean>(false);
     const [isRegisterLoading, setIsRegisterLoading] = useState<boolean>(false);
 
@@ -88,7 +88,7 @@ export default function LoginScreen() {
                     <View style={styles.form}>
                         <Input
                             label={t('common.email')}
-                            placeholder="ex: eve.holt@reqres.in"
+                            placeholder="Ex: eve.holt@reqres.in"
                             value={email}
                             onChangeText={setEmail}
                             keyboardType="email-address"
@@ -154,6 +154,6 @@ const styles = StyleSheet.create({
         marginTop: 16,
         backgroundColor: 'transparent',
         borderWidth: 1,
-        borderColor: '#000',
+        borderColor: '#FFFFFF',
     }
 });

@@ -20,7 +20,7 @@ import { Colors } from '@/constants/theme';
 import {router} from "expo-router";
 import * as SecureStore from "expo-secure-store";
 
-export default function LoginScreen() {
+export default function RegisterView() {
     const colorScheme = useColorScheme();
     const activeColors = Colors[colorScheme ?? 'light'];
 
@@ -34,7 +34,7 @@ export default function LoginScreen() {
 
     const handleRegister = async () => {
         if (!firstname || !lastname || !email || !password || !c_password) {
-            Alert.alert("{t('register.alert_title')}", "{t('register.alert_message')}");
+            Alert.alert(t('register.alert_title'), t('register.alert_message'));
             return;
         }
 
@@ -61,7 +61,7 @@ export default function LoginScreen() {
     const handleLogin = async () => {
         setIsRegisterLoading(true);
 
-        router.replace('/auth/login');
+        router.replace('/(auth)/login');
 
         setIsRegisterLoading(false);
     };
@@ -89,7 +89,6 @@ export default function LoginScreen() {
                             placeholder={t('common.ex_firstname')}
                             value={firstname}
                             onChangeText={setFirstname}
-                            autoCorrect={false}
                         />
 
                         <Input
@@ -97,7 +96,6 @@ export default function LoginScreen() {
                             placeholder={t('common.ex_lastname')}
                             value={lastname}
                             onChangeText={setLastname}
-                            autoCorrect={false}
                         />
 
                         <Input
@@ -176,6 +174,6 @@ const styles = StyleSheet.create({
         marginTop: 16,
         backgroundColor: 'transparent',
         borderWidth: 1,
-        borderColor: '#000',
+        borderColor: '#FFFFFF',
     }
 });

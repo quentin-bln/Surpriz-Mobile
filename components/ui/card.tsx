@@ -1,53 +1,82 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import {
     View,
     Text,
     StyleSheet,
     TouchableOpacity,
+    Alert,
+    Dimensions
 } from 'react-native';
+import Swipeable, { SwipeableMethods } from 'react-native-gesture-handler/ReanimatedSwipeable';
 import { Ionicons } from '@expo/vector-icons';
+import { t } from '@/lang';
+
+const SCREEN_WIDTH = Dimensions.get('window').width;
+const ACTION_WIDTH = SCREEN_WIDTH * 0.30;
 
 interface CardProps {
     title: string;
     subtitle?: string | React.ReactNode;
+
     badge?: {
         text: string;
         color: string;
     };
     onEdit?: () => void;
-    onShow?: () => void;
+    onDelete?: () => void;
 }
 
-export default function Card({
-                                 title,
-                                 subtitle,
-                                 badge,
-                                 onEdit,
-                                 onShow,
-                             }: CardProps) {
+export default function Card({title, subtitle,badge ,onEdit, onDelete,}: CardProps) {
+    const swipeableRef = useRef<SwipeableMethods>(null);
 
-    return (
+    const renderRightActions = () => {
+        return (
+            <View style={[styles.rightActionContainer, { width: ACTION_WIDTH }]}>
+                <Ionicons name="trash-outline" size={28} color="#dd2c00" />
+            </View>
+        );
+    };
+
+    const handleSwipeOpen = () => {
+        if (!onDelete) return;
+
+        Alert.alert(
+            t('common.delete'),
+            t('common.confirm_delete') + title + " ?",
+            [
+                {
+                    text: t('common.cancel'),
+                    onPress: () => {
+                        swipeableRef.current?.close();
+                    }
+                },
+                {
+                    text: t('common.delete'),
+                    onPress: () => {
+                        onDelete();
+                    }
+                }
+            ]
+        );
+    };
+
+    const CardContent = (
         <View style={[styles.card]}>
             <View style={styles.header}>
 
                 <View style={styles.infoContainer}>
-                    <View style={styles.titleRow}>
-                        <Text style={[styles.title]} numberOfLines={1}>
-                            {title}
-                        </Text>
+                    <Text style={[styles.title]} numberOfLines={1}>
+                        {title}
+                    </Text>
 
                         {badge && (
                             <View style={[styles.badgeContainer, { backgroundColor: badge.color }]}>
                                 <Text style={styles.badgeText}>{badge.text}</Text>
                             </View>
                         )}
-                    </View>
 
                     {typeof subtitle === 'string' ? (
-                        <Text style={styles.subtitle}>{subtitle}</Text>
-                    ) : (
-                        subtitle
-                    )}
+                        <Text style={styles.subtitle}>{subtitle}</Text>) : (subtitle)}
                 </View>
 
                 <View style={styles.actionsContainer}>
@@ -57,15 +86,24 @@ export default function Card({
                             <Ionicons name="pencil" size={18} color="#FFF" />
                         </TouchableOpacity>
                     )}
-
-                    {onShow && (
-                        <TouchableOpacity onPress={onShow} style={[styles.iconButton, styles.showButton]}>
-                            <Ionicons name="eye" size={18} color="#AAA" />
-                        </TouchableOpacity>
-                    )}
                 </View>
             </View>
         </View>
+    );
+
+    if (!onDelete) {
+        return CardContent;
+    }
+
+    return (
+        <Swipeable
+            ref={swipeableRef}
+            renderRightActions={renderRightActions}
+            onSwipeableOpen={handleSwipeOpen}
+            overshootRight={false}
+        >
+            { CardContent }
+        </Swipeable>
     );
 }
 
@@ -91,17 +129,11 @@ const styles = StyleSheet.create({
         marginRight: 10,
         justifyContent: 'center',
     },
-
-    titleRow: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        marginBottom: 4,
-    },
     title: {
         fontSize: 16,
         fontWeight: 'bold',
         color: '#1A1A1A',
-        marginRight: 8,
+        marginBottom: 4,
     },
 
     badgeContainer: {
@@ -135,7 +167,10 @@ const styles = StyleSheet.create({
     editButton: {
         backgroundColor: '#3498db',
     },
-    showButton: {
-        backgroundColor: '#F3F4F6',
+    rightActionContainer: {
+        backgroundColor: 'transparent',
+        justifyContent: 'center',
+        alignItems: 'center',
+        marginBottom: 12,
     },
 });
