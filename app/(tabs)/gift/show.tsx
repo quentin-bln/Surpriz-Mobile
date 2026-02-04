@@ -1,7 +1,7 @@
 import React, {useEffect, useState} from 'react';
 import {View, Text, StyleSheet, useColorScheme} from 'react-native';
 import { Input } from '@/components/ui/input';
-import {show} from "@/app/api/gift";
+import {show} from "@/api/gift";
 import {t} from "@/lang";
 import {useLocalSearchParams} from 'expo-router';
 import {Colors} from "@/constants/theme";

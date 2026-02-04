@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import {View, Text, ActivityIndicator, FlatList, StyleSheet, TouchableOpacity, Alert} from 'react-native';
-import {destroy, index} from "@/app/api/gift";
+import {destroy, index} from "@/api/gift";
 import {router, useLocalSearchParams} from 'expo-router';
 import Card from "@/components/ui/card";
 import { t } from '@/lang';
