@@ -17,7 +17,7 @@ export default function TabLayout() {
         tabBarButton: HapticTab,
       }}>
         <Tabs.Screen
-            name="wishlist/index"
+            name="wishlist"
             options={{
                 title: 'Wishlist',
                 tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
