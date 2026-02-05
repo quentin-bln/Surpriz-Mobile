@@ -7,6 +7,7 @@ export default {
         confirm_delete: 'Es-tu sûr de vouloir supprimer ',
         validate: 'Valider',
         cancel: 'Annuler',
+        error:'Erreur',
 
         welcome: "Bienvenue",
 
@@ -41,6 +42,9 @@ export default {
         alert_title:'Champs manquants',
         alert_message:'Veuillez remplir les champs manquants.',
     },
+    form: {
+        alert_fields: 'Vérifier que tout les champs sont remplis.'
+    },
     response: {
         not_authenticated:'Non connecté'
     },
@@ -52,7 +56,20 @@ export default {
         public:'Publique',
         unknow:'Inconnu',
         by:'Par',
-        details:'Détails de la liste de souhaits'
+        details:'Détails de la liste de souhaits',
+        none:'Aucune liste correspondante',
+        title_label:'Titre de la liste',
+        title_placeholder:'Ex: Mon anniversaire',
+        type_label:'Type d\'événement',
+        description_placeholder:'Quel est l\'objectif de cette liste ?',
+        date_label:'Date de l\'événement',
+        switch_access_label:'Accès privé',
+        switch_access_desc_private:'Visible uniquement par vous et les invités.',
+        switch_access_desc_public:'Visible par n\'importe qui possédant le lien.',
+        create:'Créer la liste',
+        switch_surprise_label:'Mode surprise',
+        switch_surprise_desc:'Rendre la liste anonyme pour son propriétaire',
+
     },
     navigation: {
         back:'Retour'

@@ -16,7 +16,7 @@ import {getWishlists, getCurrentUser} from '@/api/wishlist';
 import Card from '@/components/ui/card';
 import {Button} from '@/components/ui/button';
 
-export default function WishlistScreen() {
+export default function IndexWishlist() {
     const [myWishlists, setMyWishlists] = useState<any[]>([]);
     const [sharedWishlists, setSharedWishlists] = useState<any[]>([]);
     const [loading, setLoading] = useState(true);
@@ -93,6 +93,7 @@ export default function WishlistScreen() {
                 <Text style={styles.sectionTitle}>{t('wishlist.my_wishlists')}</Text>
                 <FlatList
                     data={myWishlists}
+                    scrollEnabled={false}
                     keyExtractor={(item) => item.uuid}
                     contentContainerStyle={{paddingBottom: 50}}
                     renderItem={({item}) => (
@@ -124,6 +125,7 @@ export default function WishlistScreen() {
                 <Text style={styles.sectionTitle}>{t('wishlist.shared')}</Text>
                 <FlatList
                     data={sharedWishlists}
+                    scrollEnabled={false}
                     keyExtractor={(item) => item.uuid}
                     contentContainerStyle={{paddingBottom: 50}}
                     renderItem={({item}) => (

@@ -16,6 +16,7 @@ export default function CreateWishlist() {
     const [date, setDate] = useState(new Date());
     const [showDatePicker, setShowDatePicker] = useState(false);
     const [isPrivate, setIsPrivate] = useState(false);
+    const [isSurprise, setIsSurprise] = useState(false);
 
     // Données techniques
     const [types, setTypes] = useState<any[]>([]);
@@ -43,11 +44,11 @@ export default function CreateWishlist() {
                 is_private: isPrivate,
                 type_id: String(selectedTypeId),
                 user_uuid: userUuid,
-                is_surprise: false
+                is_surprise: isSurprise
             });
             router.back();
         } catch (error) {
-            Alert.alert("Erreur", "Vérifiez que tous les champs sont remplis.");
+            Alert.alert(t('common.error'), t('form.alert_fields'));
         }
     };
 
@@ -60,13 +61,13 @@ export default function CreateWishlist() {
                 <View style={styles.card}>
 
                     <Input
-                        label="Titre de la liste"
-                        placeholder="Ex: Mon Anniversaire"
+                        label={t('wishlist.title_label')}
+                        placeholder={t('wishlist.title_placeholder')}
                         value={title}
                         onChangeText={setTitle}
                     />
 
-                    <Text style={styles.label}>Type dévénement</Text>
+                    <Text style={styles.label}>{t('wishlist.type_label')}</Text>
                     <View style={styles.pickerBox}>
                         <Picker selectedValue={selectedTypeId} onValueChange={setSelectedTypeId}>
                             {types.map(t => <Picker.Item key={t.id} label={t.name} value={t.id} />)}
@@ -75,13 +76,13 @@ export default function CreateWishlist() {
 
                     <Input
                         label="Description"
-                        placeholder="Quel est l'objectif de cette liste ?"
+                        placeholder={t('wishlist.description_placeholder')}
                         value={description}
                         onChangeText={setDescription}
                         multiline
                     />
 
-                    <Text style={styles.label}>Date de lévénement</Text>
+                    <Text style={styles.label}>{t('wishlist.date_label')}</Text>
                     <TouchableOpacity style={styles.dateBtn} onPress={() => setShowDatePicker(true)}>
                         <Text>{date.toLocaleDateString()}</Text>
                     </TouchableOpacity>
@@ -96,15 +97,25 @@ export default function CreateWishlist() {
 
                     <View style={styles.switchRow}>
                         <View style={{flex: 1, marginRight: 10}}>
-                            <Text style={styles.switchLabel}>Liste Privée</Text>
+                            <Text style={styles.switchLabel}>{t('wishlist.switch_access_label')}</Text>
                             <Text style={styles.switchDesc}>
-                                {isPrivate ? "Visible uniquement par vous ou invités." : "Visible n'importe qui possédant le lien."}
+                                {isPrivate ? t('wishlist.switch_access_desc_private') : t('wishlist.switch_access_desc_public')}
                             </Text>
                         </View>
                         <Switch value={isPrivate} onValueChange={setIsPrivate} trackColor={{false: "#E5E7EB", true: "#3498db"}} />
                     </View>
 
-                    <Button title="Créer la liste" onPress={handleSubmit} style={{marginTop: 10}} />
+                    <View style={styles.switchRow}>
+                        <View style={{flex: 1, marginRight: 10}}>
+                            <Text style={styles.switchLabel}>{t('wishlist.switch_surprise_label')}</Text>
+                            <Text style={styles.switchDesc}>
+                                {t('wishlist.switch_surprise_desc')}
+                            </Text>
+                        </View>
+                        <Switch value={isSurprise} onValueChange={setIsSurprise} trackColor={{false: "#E5E7EB", true: "#3498db"}} />
+                    </View>
+
+                    <Button title={t('wishlist.create')} onPress={handleSubmit} style={{marginTop: 10}} />
                 </View>
 
             </ScrollView>
@@ -113,13 +124,52 @@ export default function CreateWishlist() {
 }
 
 const styles = StyleSheet.create({
-    card: { backgroundColor: '#FFF', borderRadius: 12, padding: 20 },
-    mainTitle: { fontSize: 28, fontWeight: 'bold', marginBottom: 20, color: '#000' },
-    label: { marginBottom: 8, fontWeight: '600', fontSize: 14, color: '#1F2937' },
-    pickerBox: { borderWidth: 1, borderColor: '#E5E7EB', borderRadius: 8, marginBottom: 15, backgroundColor: '#F9FAFB' },
-    dateBtn: { padding: 15, backgroundColor: '#F9FAFB', borderWidth: 1, borderColor: '#E5E7EB', borderRadius: 8, marginBottom: 15 },
-
-    switchRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20, marginTop: 10 },
-    switchLabel: { fontWeight: '600', fontSize: 16, marginBottom: 2 },
-    switchDesc: { fontSize: 12, color: '#6B7280' }
+    card: {
+        backgroundColor: '#FFF',
+        borderRadius: 12,
+        padding: 20
+    },
+    mainTitle: {
+        fontSize: 28,
+        fontWeight: 'bold',
+        marginBottom: 20,
+        color: '#000'
+    },
+    label: {
+        marginBottom: 8,
+        fontWeight: '600',
+        fontSize: 14,
+        color: '#1F2937'
+    },
+    pickerBox: {
+        borderWidth: 1,
+        borderColor: '#E5E7EB',
+        borderRadius: 8,
+        marginBottom: 15,
+        backgroundColor: '#F9FAFB'
+    },
+    dateBtn: {
+        padding: 15,
+        backgroundColor: '#F9FAFB',
+        borderWidth: 1,
+        borderColor: '#E5E7EB',
+        borderRadius: 8,
+        marginBottom: 15
+    },
+    switchRow: {
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        alignItems: 'center',
+        marginBottom: 20,
+        marginTop: 10
+    },
+    switchLabel: {
+        fontWeight: '600',
+        fontSize: 16,
+        marginBottom: 2
+    },
+    switchDesc: {
+        fontSize: 12,
+        color: '#6B7280'
+    }
 });

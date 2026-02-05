@@ -69,17 +69,17 @@ export default function Card({title, subtitle,badge ,onEdit, onDelete,}: CardPro
                         {title}
                     </Text>
 
-                        {badge && (
-                            <View style={[styles.badgeContainer, { backgroundColor: badge.color }]}>
-                                <Text style={styles.badgeText}>{badge.text}</Text>
-                            </View>
-                        )}
-
                     {typeof subtitle === 'string' ? (
                         <Text style={styles.subtitle}>{subtitle}</Text>) : (subtitle)}
                 </View>
 
                 <View style={styles.actionsContainer}>
+
+                    {badge && (
+                        <View style={[styles.badgeContainer, { backgroundColor: badge.color }]}>
+                            <Text style={styles.badgeText}>{badge.text}</Text>
+                        </View>
+                    )}
 
                     {onEdit && (
                         <TouchableOpacity onPress={onEdit} style={[styles.iconButton, styles.editButton]}>
@@ -139,7 +139,9 @@ const styles = StyleSheet.create({
     badgeContainer: {
         paddingHorizontal: 8,
         paddingVertical: 2,
-        borderRadius: 12,
+        borderRadius: 4,
+        alignSelf: 'flex-start',
+        marginBottom: 6,
     },
     badgeText: {
         color: '#FFF',
