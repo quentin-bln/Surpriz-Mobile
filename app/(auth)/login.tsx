@@ -16,7 +16,7 @@ import {
     useColorScheme
 } from 'react-native';
 
-import { login, setAuthToken, USER_INFO_KEY } from '@/api/authenticate';
+import { login, setAuthToken, USER_INFO_KEY } from '@/app/api/authenticate';
 
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
@@ -43,13 +43,11 @@ export default function LoginView() {
         try {
             const response = await login(email, password);
 
-            console.log("Token reçu :", response.token);
             await setAuthToken(response.token);
 
             if (response.user) {
                 await SecureStore.setItemAsync(USER_INFO_KEY, JSON.stringify(response.user));
             }
-            console.log("user connected:", response.user);
 
             router.replace('/wishlist');
 

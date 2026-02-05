@@ -28,6 +28,10 @@ export default {
         image_path: 'Chemin de l\'image',
         desire_level: 'Désire',
     },
+    tabBar:{
+        wishlist: 'Liste de souhaits',
+        profile: 'Profil',
+    },
     login: {
         title: "Connexion",
         button: "Se connecter",

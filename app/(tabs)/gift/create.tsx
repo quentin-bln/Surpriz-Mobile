@@ -2,7 +2,7 @@ import React, {useState} from 'react';
 import {View, Text, StyleSheet, useColorScheme, Alert} from 'react-native';
 import { Input } from '@/components/ui/input';
 import { Button } from "@/components/ui/button";
-import { store } from "@/api/gift";
+import { store } from "@/app/api/gift";
 import {t} from "@/lang";
 import {router, useLocalSearchParams} from 'expo-router';
 import {Colors} from "@/constants/theme";

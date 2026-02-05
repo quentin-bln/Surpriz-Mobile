@@ -28,6 +28,10 @@ export default {
         image_path: 'Image path',
         desire_level: 'Desire',
     },
+    tarbar:{
+        wishlist: 'Wishlist',
+        profile: 'Profile',
+    },
     login: {
         title: "Login",
         button: "Sign in",

@@ -1,13 +1,13 @@
-import React, {useEffect, useState} from 'react';
+import React, {useCallback, useState} from 'react';
 import {View, Text, StyleSheet, useColorScheme} from 'react-native';
 import { Input } from '@/components/ui/input';
-import {show} from "@/api/gift";
+import {show} from "@/app/api/gift";
 import {t} from "@/lang";
-import {useLocalSearchParams} from 'expo-router';
+import {useFocusEffect, useLocalSearchParams} from 'expo-router';
 import {Colors} from "@/constants/theme";
 
 export default function GiftShow() {
-    const { uuid } = useLocalSearchParams();
+    const { gift_uuid } = useLocalSearchParams();
     const colorScheme = useColorScheme();
     const activeColors = Colors[colorScheme ?? 'light'];
 
@@ -19,12 +19,13 @@ export default function GiftShow() {
     const [desire_level, setDesireLevel] = useState<string>('');
 
 
-    useEffect(() => {
+    useFocusEffect(
+        useCallback(() => {
         const fetchData = async () => {
-            if (!uuid) return;
+            if (!gift_uuid) return;
 
             try {
-                const response = await show(uuid.toString());
+                const response = await show(gift_uuid.toString());
 
                 const gift = response.data;
 
@@ -40,7 +41,7 @@ export default function GiftShow() {
         };
 
         void fetchData();
-    }, [uuid]);
+    }, [gift_uuid]));
 
     return (
         <View style={styles.innerContainer}>
