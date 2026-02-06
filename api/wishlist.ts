@@ -52,6 +52,7 @@ export const createWishlist = async (data: any) => {
     const response = await api.post('/wishlist', data, {
         headers: { Authorization: `Bearer ${token}` }
     });
+
     return response.data;
 };
 
@@ -61,5 +62,16 @@ export const getWishlistTypes = async () => {
     const response = await api.get('/type', {
         headers: { Authorization: `Bearer ${token}` }
     });
+
     return response.data.data;
 };
+
+export async function updateWishlist(uuid: string, data: any) {
+    const token = await SecureStore.getItemAsync(TOKEN_KEY);
+
+    const response = await api.put(`/wishlist/${uuid}`, data, {
+        headers: { Authorization: `Bearer ${token}` }
+    });
+
+    return response.data;
+}

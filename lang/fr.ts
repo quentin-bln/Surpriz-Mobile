@@ -43,7 +43,9 @@ export default {
         alert_message:'Veuillez remplir les champs manquants.',
     },
     form: {
-        alert_fields: 'Vérifier que tout les champs sont remplis.'
+        alert_fields: 'Vérifier que tout les champs sont remplis.',
+        alert_type: 'Impossible de charger la liste',
+        alert_edit:'Erreur lors de la modification.',
     },
     response: {
         not_authenticated:'Non connecté'
@@ -67,8 +69,10 @@ export default {
         switch_access_desc_private:'Visible uniquement par vous et les invités.',
         switch_access_desc_public:'Visible par n\'importe qui possédant le lien.',
         create:'Créer la liste',
+        edit:'Modifier la liste',
         switch_surprise_label:'Mode surprise',
         switch_surprise_desc:'Rendre la liste anonyme pour son propriétaire',
+        edit_title:'Modifier la liste'
 
     },
     navigation: {

@@ -114,7 +114,13 @@ export default function IndexWishlist() {
                                     color: item.is_private ? '#EF4444' : '#10B981'
                                 }}
 
-                                onEdit={() => ''}
+                                onEdit={() => {
+                                    router.push({
+                                        pathname: '/(tabs)/wishlist/edit',
+                                        params: {uuid: item.uuid}
+                                    })
+                                }
+                            }
                             />
                         </TouchableOpacity>
                     )}

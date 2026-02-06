@@ -5,11 +5,12 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="4f49cf01-fad5-4f18-b5a7-1ca7a12aeb16" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/components/ui/show-card.tsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/wishlist.ts" beforeDir="false" afterPath="$PROJECT_DIR$/api/wishlist.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/(tabs)/wishlist/edit.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/(tabs)/wishlist/edit.tsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/(tabs)/wishlist/index.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/(tabs)/wishlist/index.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/(tabs)/wishlist/show.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/(tabs)/wishlist/show.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/components/ui/card.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/components/ui/card.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lang/en.ts" beforeDir="false" afterPath="$PROJECT_DIR$/lang/en.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lang/fr.ts" beforeDir="false" afterPath="$PROJECT_DIR$/lang/fr.ts" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -44,29 +45,29 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
-    "RunOnceActivity.cidr.known.project.marker": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.readMode.enableVisualFormatting": "true",
-    "cf.first.check.clang-format": "false",
-    "cidr.known.project.marker": "true",
-    "git-widget-placeholder": "f3",
-    "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "C:/Users/blain/PhpstormProjects/mobile-surpriz",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "settings.editor.selected.configurable": "inlay.hints",
-    "ts.external.directory.path": "C:\\Users\\blain\\PhpstormProjects\\mobile-surpriz\\node_modules\\typescript\\lib",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.cidr.known.project.marker&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.readMode.enableVisualFormatting&quot;: &quot;true&quot;,
+    &quot;cf.first.check.clang-format&quot;: &quot;false&quot;,
+    &quot;cidr.known.project.marker&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;f3&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/blain/PhpstormProjects/mobile-surpriz&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;inlay.hints&quot;,
+    &quot;ts.external.directory.path&quot;: &quot;C:\\Users\\blain\\PhpstormProjects\\mobile-surpriz\\node_modules\\typescript\\lib&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="MoveFile.RECENT_KEYS">
       <recent name="C:\Users\blain\PhpstormProjects\mobile-surpriz\components\ui" />
@@ -103,6 +104,9 @@
       <workItem from="1770106382422" duration="6339000" />
       <workItem from="1770125671836" duration="7034000" />
       <workItem from="1770277208507" duration="10333000" />
+      <workItem from="1770300605057" duration="5112000" />
+      <workItem from="1770306885213" duration="843000" />
+      <workItem from="1770365887074" duration="9187000" />
     </task>
     <servers />
   </component>
