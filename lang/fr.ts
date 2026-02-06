@@ -81,7 +81,8 @@ export default {
     gift: {
         no_gift_title: 'Pas de cadeau pour le moment',
         no_gift_message: 'Commencez par ajouter des idées à cette liste !',
-        gifts:'Cadeaux'
+        gifts:'Cadeaux',
+        new_gift: '+ Nouveau cadeau',
     },
     api: {
         token_alert: 'Aucun token trouvé, utilisateur non connecté.',

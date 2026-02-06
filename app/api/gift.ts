@@ -55,13 +55,13 @@ export const show = async (uuid: string) => {
     }
 }
 
-export const store = async (uuid: string, data: Partial<GiftData>) => {
+export const store = async (data: Partial<GiftData>) => {
     const token = await SecureStore.getItemAsync('user_jwt_token');
 
     if (!token) throw new Error(t('api.token_alert'));
 
     try {
-        const response = await api.post(`/gift/${uuid}` , data, {
+        const response = await api.post(`/gift` , data, {
             headers: {
                 Authorization: `Bearer ${token}`
             }

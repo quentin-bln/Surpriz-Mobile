@@ -77,25 +77,6 @@ export default function Card({title, subtitle, badge, onShow, onEdit, onDelete}:
                             {title}
                         </Text>
 
-<<<<<<< Updated upstream
-                    {typeof subtitle === 'string' ? (
-                        <Text style={styles.subtitle}>{subtitle}</Text>) : (subtitle)}
-                </View>
-
-                <View style={styles.actionsContainer}>
-
-                    {badge && (
-                        <View style={[styles.badgeContainer, { backgroundColor: badge.color }]}>
-                            <Text style={styles.badgeText}>{badge.text}</Text>
-                        </View>
-                    )}
-
-=======
-                        {badge && (
-                            <View style={[styles.badgeContainer, {backgroundColor: badge.color}]}>
-                                <Text style={styles.badgeText}>{badge.text}</Text>
-                            </View>
-                        )}
 
                         {typeof subtitle === 'string' ? (
                             <Text style={styles.subtitle}>{subtitle}</Text>) : (subtitle)}
@@ -103,7 +84,12 @@ export default function Card({title, subtitle, badge, onShow, onEdit, onDelete}:
                 </TouchableOpacity>
 
                 <View style={styles.actionsContainer}>
->>>>>>> Stashed changes
+                    {badge && (
+                        <View style={[styles.badgeContainer, {backgroundColor: badge.color}]}>
+                            <Text style={styles.badgeText}>{badge.text}</Text>
+                        </View>
+                    )}
+
                     {onEdit && (
                         <TouchableOpacity
                             onPress={(e) => {

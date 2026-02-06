@@ -19,7 +19,7 @@ export default function GiftEdit() {
     const [url, setUrl] = useState<string>('');
     const [image_path, setImagePath] = useState<string>('');
     const [desire_level, setDesireLevel] = useState<string>('');
-    const [wishlist_gift_uuid, setWishlistUuid] = useState<string>('');
+    const [wishlist_uuid, setWishlistUuid] = useState<string>('');
 
     const handleUpdate = async () => {
         setIsSaving(true);
@@ -32,14 +32,14 @@ export default function GiftEdit() {
                 url,
                 image_path,
                 desire_level: parseInt(desire_level),
-                wishlist_gift_uuid,
+                wishlist_uuid,
             }
 
             await update(gift_uuid.toString(), payload);
 
             router.push({
                 pathname: "/(tabs)/wishlist/show",
-                params: {wishlist_gift_uuid}
+                params: {wishlist_uuid}
             });
         } catch (error: any) {
             Alert.alert("Erreur de connexion", error.message);

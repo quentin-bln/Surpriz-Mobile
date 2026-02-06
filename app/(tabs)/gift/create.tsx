@@ -8,7 +8,7 @@ import {router, useLocalSearchParams} from 'expo-router';
 import {Colors} from "@/constants/theme";
 
 export default function GiftCreate() {
-    const { uuid } = useLocalSearchParams();
+    const { wishlist_uuid } = useLocalSearchParams();
     const colorScheme = useColorScheme();
     const activeColors = Colors[colorScheme ?? 'light'];
     const [isCreating, setIsCreating] = useState<boolean>(false);
@@ -31,14 +31,21 @@ export default function GiftCreate() {
                 url,
                 image_path,
                 desire_level: parseInt(desire_level) || 1,
-                wishlist_uuid: uuid.toString(),
+                wishlist_uuid: wishlist_uuid!.toString(),
             }
 
-            await store(uuid.toString(), payload);
+            await store(payload);
 
-            router.push({
+            setName('');
+            setDescription('');
+            setPrice('');
+            setUrl('');
+            setImagePath('');
+            setDesireLevel('');
+
+            router.replace({
                 pathname: "/(tabs)/wishlist/show",
-                params: { wishlist_uuid: uuid.toString() }
+                params: { wishlist_uuid: wishlist_uuid!.toString() }
             });
         } catch (error: any) {
             Alert.alert("Erreur de connexion", error.message);

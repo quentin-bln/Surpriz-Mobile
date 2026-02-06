@@ -1,12 +1,12 @@
 import React, {useCallback, useState} from 'react';
-import {View, Text, ActivityIndicator, FlatList, StyleSheet, TouchableOpacity, Alert} from 'react-native';
+import {View, Text, ActivityIndicator, FlatList, StyleSheet, Alert} from 'react-native';
 import {destroy, index} from "@/app/api/gift";
 import {router, useFocusEffect, useLocalSearchParams} from 'expo-router';
 import Card from "@/components/ui/card";
 import { t } from '@/lang';
 
 
-export default function GiftIndex() {
+export default function GiftIndex({ scrollEnabled = true }: any) {
     const { wishlist_uuid } = useLocalSearchParams();
     const [gifts, setGifts] = useState<any[]>([]);
     const [isLoading, setIsLoading] = useState(true);
@@ -79,6 +79,7 @@ export default function GiftIndex() {
                 data={gifts}
                 keyExtractor={(item) => item.uuid}
                 contentContainerStyle={{ paddingBottom: 50 }}
+                scrollEnabled={scrollEnabled}
                 renderItem={({ item }) => (
                     <Card
                         title={item.name}
