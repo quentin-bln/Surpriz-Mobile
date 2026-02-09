@@ -1,10 +1,10 @@
 import { Tabs } from 'expo-router';
 import React from 'react';
-
 import { HapticTab } from '@/components/haptic-tab';
 import { IconSymbol } from '@/components/ui/icon-symbol';
 import { Colors } from '@/constants/theme';
 import { useColorScheme } from '@/hooks/use-color-scheme';
+import {t} from "@/lang";
 
 export default function TabLayout() {
   const colorScheme = useColorScheme();
@@ -19,14 +19,17 @@ export default function TabLayout() {
         <Tabs.Screen
             name="wishlist"
             options={{
-                title: 'Wishlist',
-                tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
+                title: t('tabBar.wishlist'),
+                headerShown: false,
+                tabBarIcon: ({ color }) => <IconSymbol size={28} name="list.bullet" color={color} />,
             }}
         />
+
         <Tabs.Screen
-            name="settings/profile"
+            name="settings"
             options={{
-                title: 'Profile',
+                title: t('tabBar.profile'),
+                headerShown: false,
                 tabBarIcon: ({ color }) => <IconSymbol size={28} name="person" color={color} />,
             }}
         />

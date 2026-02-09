@@ -12,7 +12,7 @@ import {
 import {router} from 'expo-router';
 import {t} from '@/lang';
 
-import {getWishlists, getCurrentUser} from '@/api/wishlist';
+import {getWishlists, getCurrentUser} from '@/app/api/wishlist';
 import Card from '@/components/ui/card';
 import {Button} from '@/components/ui/button';
 
@@ -102,7 +102,7 @@ export default function IndexWishlist() {
                             onPress={() => {
                                 router.push({
                                     pathname: '/(tabs)/wishlist/show',
-                                    params: {uuid: item.uuid}
+                                    params: {wishlist_uuid: item.uuid}
                                 });
                             }}>
                             <Card
@@ -140,7 +140,7 @@ export default function IndexWishlist() {
                             onPress={() => {
                                 router.push({
                                     pathname: '/(tabs)/wishlist/show',
-                                    params: {uuid: item.uuid}
+                                    params: {wishlist_uuid: item.uuid}
                                 });
                             }}>
                             <Card

@@ -13,7 +13,7 @@ import {
     useColorScheme
 } from 'react-native';
 
-import {register, setAuthToken} from '@/api/authenticate';
+import {register, setAuthToken} from '@/app/api/authenticate';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Colors } from '@/constants/theme';

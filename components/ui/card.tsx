@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, {useRef} from 'react';
 import {
     View,
     Text,
@@ -7,9 +7,9 @@ import {
     Alert,
     Dimensions
 } from 'react-native';
-import Swipeable, { SwipeableMethods } from 'react-native-gesture-handler/ReanimatedSwipeable';
-import { Ionicons } from '@expo/vector-icons';
-import { t } from '@/lang';
+import Swipeable, {SwipeableMethods} from 'react-native-gesture-handler/ReanimatedSwipeable';
+import {Ionicons} from '@expo/vector-icons';
+import {t} from '@/lang';
 
 const SCREEN_WIDTH = Dimensions.get('window').width;
 const ACTION_WIDTH = SCREEN_WIDTH * 0.30;
@@ -22,17 +22,18 @@ interface CardProps {
         text: string;
         color: string;
     };
+    onShow?: () => void;
     onEdit?: () => void;
     onDelete?: () => void;
 }
 
-export default function Card({title, subtitle,badge ,onEdit, onDelete,}: CardProps) {
+export default function Card({title, subtitle, badge, onShow, onEdit, onDelete}: CardProps) {
     const swipeableRef = useRef<SwipeableMethods>(null);
 
     const renderRightActions = () => {
         return (
-            <View style={[styles.rightActionContainer, { width: ACTION_WIDTH }]}>
-                <Ionicons name="trash-outline" size={28} color="#dd2c00" />
+            <View style={[styles.rightActionContainer, {width: ACTION_WIDTH}]}>
+                <Ionicons name="trash-outline" size={28} color="#dd2c00"/>
             </View>
         );
     };
@@ -64,26 +65,40 @@ export default function Card({title, subtitle,badge ,onEdit, onDelete,}: CardPro
         <View style={[styles.card]}>
             <View style={styles.header}>
 
-                <View style={styles.infoContainer}>
-                    <Text style={[styles.title]} numberOfLines={1}>
-                        {title}
-                    </Text>
+                <TouchableOpacity
+                    style={styles.infoContainer}
+                    onPress={(e) => {
+                        onShow && onShow();
+                    }}
+                    activeOpacity={0.6}
+                >
+                    <View style={styles.infoContainer}>
+                        <Text style={[styles.title]} numberOfLines={1}>
+                            {title}
+                        </Text>
 
-                    {typeof subtitle === 'string' ? (
-                        <Text style={styles.subtitle}>{subtitle}</Text>) : (subtitle)}
-                </View>
+
+                        {typeof subtitle === 'string' ? (
+                            <Text style={styles.subtitle}>{subtitle}</Text>) : (subtitle)}
+                    </View>
+                </TouchableOpacity>
 
                 <View style={styles.actionsContainer}>
-
                     {badge && (
-                        <View style={[styles.badgeContainer, { backgroundColor: badge.color }]}>
+                        <View style={[styles.badgeContainer, {backgroundColor: badge.color}]}>
                             <Text style={styles.badgeText}>{badge.text}</Text>
                         </View>
                     )}
 
                     {onEdit && (
-                        <TouchableOpacity onPress={onEdit} style={[styles.iconButton, styles.editButton]}>
-                            <Ionicons name="pencil" size={18} color="#FFF" />
+                        <TouchableOpacity
+                            onPress={(e) => {
+                                e.stopPropagation();
+                                onEdit();
+                            }}
+                            style={[styles.iconButton, styles.editButton]}
+                            hitSlop={{top: 10, bottom: 10, left: 10, right: 10}}>
+                            <Ionicons name="pencil" size={18} color="#FFF"/>
                         </TouchableOpacity>
                     )}
                 </View>
@@ -102,7 +117,7 @@ export default function Card({title, subtitle,badge ,onEdit, onDelete,}: CardPro
             onSwipeableOpen={handleSwipeOpen}
             overshootRight={false}
         >
-            { CardContent }
+            {CardContent}
         </Swipeable>
     );
 }
@@ -114,7 +129,7 @@ const styles = StyleSheet.create({
         padding: 16,
         marginVertical: 8,
         shadowColor: "#000",
-        shadowOffset: { width: 0, height: 2 },
+        shadowOffset: {width: 0, height: 2},
         shadowOpacity: 0.1,
         shadowRadius: 4,
         elevation: 3,
@@ -126,7 +141,8 @@ const styles = StyleSheet.create({
     },
     infoContainer: {
         flex: 1,
-        marginRight: 10,
+        // marginRight: 10,
+        paddingRight: 10,
         justifyContent: 'center',
     },
     title: {
@@ -155,7 +171,7 @@ const styles = StyleSheet.create({
         color: '#666',
     },
     actionsContainer: {
-        flexDirection: 'row',
+        // flexDirection: 'row',
         gap: 8,
         alignItems: 'center',
     },

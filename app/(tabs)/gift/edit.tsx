@@ -1,14 +1,14 @@
 import React, {useEffect, useState} from 'react';
 import {View, Text, StyleSheet, useColorScheme, Alert} from 'react-native';
-import { Input } from '@/components/ui/input';
+import {Input} from '@/components/ui/input';
 import {Button} from "@/components/ui/button";
-import {show, update} from "@/api/gift";
+import {show, update} from "@/app/api/gift";
 import {t} from "@/lang";
 import {router, useLocalSearchParams} from 'expo-router';
 import {Colors} from "@/constants/theme";
 
 export default function GiftEdit() {
-    const { uuid } = useLocalSearchParams();
+    const {gift_uuid} = useLocalSearchParams();
     const colorScheme = useColorScheme();
     const activeColors = Colors[colorScheme ?? 'light'];
     const [isSaving, setIsSaving] = useState<boolean>(false);
@@ -35,11 +35,11 @@ export default function GiftEdit() {
                 wishlist_uuid,
             }
 
-            await update(uuid.toString(), payload);
+            await update(gift_uuid.toString(), payload);
 
             router.push({
                 pathname: "/(tabs)/wishlist/show",
-                params: { wishlist_uuid }
+                params: {wishlist_uuid}
             });
         } catch (error: any) {
             Alert.alert("Erreur de connexion", error.message);
@@ -51,10 +51,10 @@ export default function GiftEdit() {
 
     useEffect(() => {
         const fetchData = async () => {
-            if (!uuid) return;
+            if (!gift_uuid) return;
 
             try {
-                const response = await show(uuid.toString());
+                const response = await show(gift_uuid.toString());
 
                 const gift = response.data;
 
@@ -65,20 +65,20 @@ export default function GiftEdit() {
                 setImagePath(gift.image_path || '');
                 setDesireLevel(String(gift.desire_level) || '');
 
-                if (!gift.wishlist.uuid) return;
-                setWishlistUuid(gift.wishlist.uuid);
+                if (!gift.wishlist.gift_uuid) return;
+                setWishlistUuid(gift.wishlist.gift_uuid);
             } catch (error: any) {
                 console.error("ERREUR API :", error.message);
             }
         };
 
         void fetchData();
-    }, [uuid]);
+    }, [gift_uuid]);
 
     return (
         <View style={styles.innerContainer}>
 
-            <Text style={[styles.title, { color: activeColors.text }]}>
+            <Text style={[styles.title, {color: activeColors.text}]}>
                 {t('common.edit')}
             </Text>
 

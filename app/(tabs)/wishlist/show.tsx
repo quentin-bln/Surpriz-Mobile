@@ -1,21 +1,25 @@
-import React, { useEffect, useState } from 'react';
-import { View, Text, StyleSheet, ActivityIndicator, ScrollView } from 'react-native';
-import { useLocalSearchParams } from 'expo-router';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import { t } from '@/lang';
-import { getWishlistDetails } from '@/api/wishlist';
+import React, {useEffect, useState} from 'react';
+import {View, Text, StyleSheet, ActivityIndicator, ScrollView} from 'react-native';
+import {useLocalSearchParams, Stack, router} from 'expo-router';
+import {SafeAreaView} from 'react-native-safe-area-context';
+import {t} from '@/lang';
+import GiftIndex from '@/app/(tabs)/gift/index';
 
-import ShowCard from '@/components/ui/show-card';
+
+import {getWishlistDetails} from '@/app/api/wishlist';
+import ShowCard from "@/components/ui/show-card";
+import {Button} from "@/components/ui/button";
 
 export default function ShowWishlist() {
-    const params = useLocalSearchParams();
-    const uuid = params.uuid;
+    const {wishlist_uuid, refresh} = useLocalSearchParams();
+    const uuid = wishlist_uuid?.toString();
+
     const [wishlist, setWishlist] = useState<any>(null);
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
         if (uuid) fetchDetails();
-    }, [uuid]);
+    }, [uuid, refresh]);
 
     const fetchDetails = async () => {
         try {
@@ -32,48 +36,66 @@ export default function ShowWishlist() {
     if (loading) return <View style={styles.center}><ActivityIndicator size="large" color="#4F46E5"/></View>;
     if (!wishlist) return <View style={styles.center}><Text>{t('wishlist.none')}</Text></View>;
 
-    const creatorName = wishlist.user ? `${wishlist.user.firstname} ${wishlist.user.lastname}` : 'Moi';
+    const creatorName = wishlist.user
+        ? `${wishlist.user.firstname} ${wishlist.user.lastname}`
+        : 'Moi';
 
     return (
         <SafeAreaView style={styles.safeArea}>
-            <ScrollView contentContainerStyle={styles.scrollContent}>
+            <ScrollView contentContainerStyle={{ paddingBottom: 40 }}>
+            <ShowCard
+                mainTitle={t('wishlist.details')}
+                title={wishlist.title}
+                description={wishlist.description}
 
-                <ShowCard
-                    mainTitle={t('wishlist.details')}
-                    title={wishlist.title}
-                    description={wishlist.description}
+                badge={{
+                    text: wishlist.is_private ? t('wishlist.private') : t('wishlist.public'),
+                    color: wishlist.is_private ? '#EF4444' : '#10B981'
+                }}
 
-                    badge={{
-                        text: wishlist.is_private ? t('wishlist.private') : t('wishlist.public'),
-                        color: wishlist.is_private ? '#EF4444' : '#10B981'
-                    }}
+                fields={[
+                    { label: t('wishlist.by'), value: creatorName },
+                    { label: 'Date', value: wishlist.event_date },
+                    { label: 'Type', value: wishlist.type?.name },
+                ]}
+            >
+                <View style={styles.itemsContainer}>
+                    <View style={styles.headerContainer}>
+                        <Text style={styles.title}>{t('gift.gifts')}</Text>
 
-                    fields={[
-                        { label: t('wishlist.by'), value: creatorName },
-                        { label: 'Date', value: wishlist.event_date },
-                        { label: 'Type', value: wishlist.type?.name },
-                    ]}
-                >
-                    <View style={styles.itemsContainer}>
-                        <Text style={styles.sectionTitle}>{t('gift.gifts')}</Text>
-                        <View style={styles.emptyBox}>
-                            <Text style={styles.emptyText}>TODO</Text>
-                        </View>
+                        <Button
+                            title={t('gift.new_gift')}
+                            onPress={() => router.replace({
+                                pathname: '/(tabs)/gift/create',
+                                params: { wishlist_uuid: wishlist.uuid}
+                            })}
+                            style={{backgroundColor: 'transparent', paddingRight: 0}}
+                            textStyle={{fontSize: 20, marginRight: 20}}
+                        />
                     </View>
+                    <GiftIndex scrollEnabled={false}/>
+                </View>
 
-                </ShowCard>
-
+            </ShowCard>
             </ScrollView>
         </SafeAreaView>
     );
 }
 
 const styles = StyleSheet.create({
+    headerContainer: {
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        alignItems: 'center',
+        marginBottom: 16,
+    },
+    title: {
+        fontSize: 24,
+        fontWeight: 'bold',
+    },
     safeArea: {
         flex: 1,
-        backgroundColor: '#F9FAFB'
-    },
-    scrollContent: {
+        backgroundColor: '#F9FAFB',
         padding: 20
     },
     center: {
@@ -82,7 +104,8 @@ const styles = StyleSheet.create({
         alignItems: 'center'
     },
     itemsContainer: {
-        marginTop: 10
+        marginTop: 10,
+        zIndex: 999,
     },
     sectionTitle: {
         fontSize: 16,

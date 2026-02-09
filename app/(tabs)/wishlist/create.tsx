@@ -7,7 +7,7 @@ import DateTimePicker from '@react-native-community/datetimepicker';
 
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
-import { createWishlist, getWishlistTypes, getCurrentUser } from '@/api/wishlist';
+import { createWishlist, getWishlistTypes, getCurrentUser } from '@/app/api/wishlist';
 import { t } from "@/lang";
 
 export default function CreateWishlist() {

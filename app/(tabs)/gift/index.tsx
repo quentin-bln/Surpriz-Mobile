@@ -1,19 +1,23 @@
-import React, { useEffect, useState } from 'react';
-import {View, Text, ActivityIndicator, FlatList, StyleSheet, TouchableOpacity, Alert} from 'react-native';
-import {destroy, index} from "@/api/gift";
-import {router, useLocalSearchParams} from 'expo-router';
+import React, {useCallback, useState} from 'react';
+import {View, Text, ActivityIndicator, FlatList, StyleSheet, Alert} from 'react-native';
+import {destroy, index} from "@/app/api/gift";
+import {router, useFocusEffect, useLocalSearchParams} from 'expo-router';
 import Card from "@/components/ui/card";
 import { t } from '@/lang';
 
-export default function GiftIndex() {
-    const { uuid } = useLocalSearchParams();
+
+export default function GiftIndex({ scrollEnabled = true }: any) {
+    const { wishlist_uuid } = useLocalSearchParams();
     const [gifts, setGifts] = useState<any[]>([]);
     const [isLoading, setIsLoading] = useState(true);
 
-    useEffect(() => {
+    useFocusEffect(
+        useCallback(() => {
         const fetchData = async () => {
+            if (!wishlist_uuid) return;
+
             try {
-                const response = await index('019c2335-8512-7194-a1c9-6ed267cec987');
+                const response = await index(wishlist_uuid.toString());
 
                 if (response && response.gifts && Array.isArray(response.gifts)) {
                     setGifts(response.gifts);
@@ -33,7 +37,7 @@ export default function GiftIndex() {
         };
 
         void fetchData();
-    }, []);
+    }, [wishlist_uuid]));
 
     if (isLoading) {
         return (
@@ -53,13 +57,16 @@ export default function GiftIndex() {
         );
     }
 
-    const handleDelete = async (uuid: string) => {
+    const handleDelete = async (gift_uuid: string) => {
         try {
-            await destroy(uuid.toString());
+            await destroy(gift_uuid.toString());
 
-            router.push({
-                pathname: "/(tabs)/wishlist/show",
-                params: { wishlist_uuid: uuid.toString() }
+            router.replace({
+                pathname: '/(tabs)/wishlist/show',
+                params: {
+                    wishlist_uuid: wishlist_uuid.toString(),
+                    refresh: Date.now()
+                }
             });
         } catch (error: any) {
             Alert.alert("Erreur de connexion", error.message);
@@ -68,34 +75,29 @@ export default function GiftIndex() {
 
     return (
         <View style={styles.container}>
-            <Text style={styles.headerTitle}>Mes Cadeaux ({gifts.length})</Text>
-
             <FlatList
                 data={gifts}
                 keyExtractor={(item) => item.uuid}
                 contentContainerStyle={{ paddingBottom: 50 }}
+                scrollEnabled={scrollEnabled}
                 renderItem={({ item }) => (
-                    <TouchableOpacity
-                        activeOpacity={0.7}
-                        onPress={() => {
+                    <Card
+                        title={item.name}
+                        subtitle={`${t('common.estimated_price')} : ${item.estimated_price} €`}
+                        onShow={() => {
                             router.push({
                                 pathname: "/gift/show",
-                                params: { uuid: item.uuid }
+                                params: { gift_uuid: item.uuid }
                             });
                         }}
-                    >
-                        <Card
-                            title={item.name}
-                            subtitle={`${t('common.estimated_price')} : ${item.estimated_price} €`}
-                            onEdit={() => {
-                                router.push({
-                                    pathname: "/gift/edit",
-                                    params: { uuid: item.uuid }
-                                });
-                            }}
-                            onDelete={() => handleDelete(item.uuid)}
-                        />
-                    </TouchableOpacity>
+                        onEdit={() => {
+                            router.push({
+                                pathname: "/gift/edit",
+                                params: { gift_uuid: item.uuid }
+                            });
+                        }}
+                        onDelete={() => handleDelete(item.uuid)}
+                    />
                 )}
             />
         </View>
@@ -105,14 +107,15 @@ export default function GiftIndex() {
 const styles = StyleSheet.create({
     container: {
         flex: 1,
-        backgroundColor: '#F2F2F2',
-        paddingTop: 60,
         paddingHorizontal: 16,
     },
     center: {
         flex: 1,
         justifyContent: 'center',
         alignItems: 'center',
+        borderStyle: 'dashed',
+        borderWidth: 1,
+        borderColor: '#E5E7EB',
         backgroundColor: '#FFF',
     },
     headerTitle: {

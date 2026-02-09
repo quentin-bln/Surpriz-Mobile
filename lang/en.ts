@@ -28,6 +28,10 @@ export default {
         image_path: 'Image path',
         desire_level: 'Desire',
     },
+    tarbar:{
+        wishlist: 'Wishlist',
+        profile: 'Profile',
+    },
     login: {
         title: "Login",
         button: "Sign in",
@@ -50,7 +54,8 @@ export default {
     gift: {
         no_gift_title: 'No gift for the moment',
         no_gift_message: 'Start by adding ideas to this list !',
-        gifts:'Gifts'
+        gifts:'Gifts',
+        new_gift: '+ New gift',
 
     },
     api: {
