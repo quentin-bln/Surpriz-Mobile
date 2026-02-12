@@ -1,7 +1,8 @@
 import React, {useEffect, useState} from 'react';
-import {View, Text, StyleSheet, ActivityIndicator, ScrollView} from 'react-native';
+import {View, Text, StyleSheet, ActivityIndicator, ScrollView, TouchableOpacity} from 'react-native';
 import {useLocalSearchParams, Stack, router} from 'expo-router';
 import {SafeAreaView} from 'react-native-safe-area-context';
+import {Ionicons} from '@expo/vector-icons';
 import {t} from '@/lang';
 import GiftIndex from '@/app/(tabs)/gift/index';
 
@@ -10,12 +11,16 @@ import {getWishlistDetails} from '@/app/api/wishlist';
 import ShowCard from "@/components/ui/show-card";
 import {Button} from "@/components/ui/button";
 
+import InviteModal from '@/components/ui/invite-modal';
+
 export default function ShowWishlist() {
     const {wishlist_uuid, refresh} = useLocalSearchParams();
     const uuid = wishlist_uuid?.toString();
 
     const [wishlist, setWishlist] = useState<any>(null);
     const [loading, setLoading] = useState(true);
+
+    const [modalVisible, setModalVisible] = useState(false);
 
     useEffect(() => {
         if (uuid) fetchDetails();
@@ -38,11 +43,22 @@ export default function ShowWishlist() {
 
     const creatorName = wishlist.user
         ? `${wishlist.user.firstname} ${wishlist.user.lastname}`
-        : 'Moi';
+        : 'Me';
 
     return (
         <SafeAreaView style={styles.safeArea}>
             <ScrollView contentContainerStyle={{ paddingBottom: 40 }}>
+
+                <View style={styles.actionBar}>
+                    <TouchableOpacity
+                        style={styles.inviteButton}
+                        onPress={() => setModalVisible(true)}
+                    >
+                        <Ionicons name="mail-outline" size={20} color="#FFF" />
+                        <Text style={styles.inviteButtonText}>Inviter par mail</Text>
+                    </TouchableOpacity>
+                </View>
+
             <ShowCard
                 mainTitle={t('wishlist.details')}
                 title={wishlist.title}
@@ -78,6 +94,11 @@ export default function ShowWishlist() {
 
             </ShowCard>
             </ScrollView>
+            <InviteModal
+                visible={modalVisible}
+                onClose={() => setModalVisible(false)}
+                wishlistUuid={wishlist.uuid}
+            />
         </SafeAreaView>
     );
 }
@@ -88,6 +109,10 @@ const styles = StyleSheet.create({
         justifyContent: 'space-between',
         alignItems: 'center',
         marginBottom: 16,
+    },
+    actionBar: {
+        marginBottom: 15,
+        alignItems: 'flex-end',
     },
     title: {
         fontSize: 24,
@@ -119,6 +144,25 @@ const styles = StyleSheet.create({
         borderRadius: 8,
         padding: 30,
         alignItems: 'center'
+    },
+    inviteButton: {
+        flexDirection: 'row',
+        backgroundColor: '#4F46E5',
+        paddingVertical: 8,
+        paddingHorizontal: 16,
+        borderRadius: 20,
+        alignItems: 'center',
+        gap: 8,
+        elevation: 2,
+        shadowColor: "#000",
+        shadowOffset: { width: 0, height: 1 },
+        shadowOpacity: 0.2,
+        shadowRadius: 1.41,
+    },
+    inviteButtonText: {
+        color: '#FFF',
+        fontWeight: '600',
+        fontSize: 14
     },
     emptyText: {
         color: '#9CA3AF'

@@ -9,7 +9,7 @@ import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { t } from "@/lang";
 
-import { getWishlistDetails, updateWishlist, getWishlistTypes } from '@/api/wishlist';
+import { getWishlistDetails, updateWishlist, getWishlistTypes } from '@/app/api/wishlist';
 
 export default function EditWishlist() {
     const { uuid } = useLocalSearchParams();

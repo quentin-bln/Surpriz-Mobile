@@ -25,9 +25,10 @@ interface CardProps {
     onShow?: () => void;
     onEdit?: () => void;
     onDelete?: () => void;
+    onShare?: () => void;
 }
 
-export default function Card({title, subtitle, badge, onShow, onEdit, onDelete}: CardProps) {
+export default function Card({title, subtitle, badge, onShow, onEdit, onDelete, onShare}: CardProps) {
     const swipeableRef = useRef<SwipeableMethods>(null);
 
     const renderRightActions = () => {
@@ -88,6 +89,18 @@ export default function Card({title, subtitle, badge, onShow, onEdit, onDelete}:
                         <View style={[styles.badgeContainer, {backgroundColor: badge.color}]}>
                             <Text style={styles.badgeText}>{badge.text}</Text>
                         </View>
+                    )}
+
+                    {onShare && (
+                        <TouchableOpacity
+                            onPress={(e) => {
+                                e.stopPropagation();
+                                onShare();
+                            }}
+                            style={[styles.iconButton, styles.shareButton]}
+                        >
+                            <Ionicons name="share-social-outline" size={18} color="#FFF"/>
+                        </TouchableOpacity>
                     )}
 
                     {onEdit && (
@@ -152,6 +165,11 @@ const styles = StyleSheet.create({
         marginBottom: 4,
     },
 
+    actionsContainer: {
+        alignItems: 'flex-end',
+        gap: 8,
+    },
+
     badgeContainer: {
         paddingHorizontal: 8,
         paddingVertical: 2,
@@ -170,11 +188,6 @@ const styles = StyleSheet.create({
         fontSize: 14,
         color: '#666',
     },
-    actionsContainer: {
-        // flexDirection: 'row',
-        gap: 8,
-        alignItems: 'center',
-    },
     iconButton: {
         width: 36,
         height: 36,
@@ -184,6 +197,9 @@ const styles = StyleSheet.create({
     },
     editButton: {
         backgroundColor: '#3498db',
+    },
+    shareButton: {
+        backgroundColor: '#4F46E5',
     },
     rightActionContainer: {
         backgroundColor: 'transparent',
