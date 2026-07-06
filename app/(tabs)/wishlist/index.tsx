@@ -158,11 +158,28 @@ export default function IndexWishlist() {
 }
 
 const styles = StyleSheet.create({
-    container: {flex: 1, backgroundColor: '#F3F4F6'},
-    center: {flex: 1, justifyContent: 'center', alignItems: 'center'},
-    headerTitle: {fontSize: 32, fontWeight: '800', paddingHorizontal: 20, marginBottom: 20},
-    createButton: {paddingVertical: 8,},
-    headerContainer: {paddingHorizontal: 20, marginBottom: 20,},
+    container: {
+        flex: 1,
+        backgroundColor: '#F3F4F6'
+    },
+    center: {
+        flex: 1,
+        justifyContent: 'center',
+        alignItems: 'center'
+    },
+    headerTitle: {
+        fontSize: 32,
+        fontWeight: '800',
+        paddingHorizontal: 20,
+        marginBottom: 20
+    },
+    createButton: {
+        paddingVertical: 8,
+    },
+    headerContainer: {
+        paddingHorizontal: 20,
+        marginBottom: 20,
+    },
     section: {paddingHorizontal: 20, marginBottom: 20},
     sectionTitle: {fontSize: 18, fontWeight: 'bold', marginBottom: 10, color: '#555'},
 

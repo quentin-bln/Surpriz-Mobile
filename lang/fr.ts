@@ -72,7 +72,7 @@ export default {
         switch_access_label:'Accès privé',
         switch_access_desc_private:'Visible uniquement par vous et les invités.',
         switch_access_desc_public:'Visible par n\'importe qui possédant le lien.',
-        create:'Créer la liste',
+        create:'Créer une nouvelle liste',
         edit:'Modifier la liste',
         switch_surprise_label:'Mode surprise',
         switch_surprise_desc:'Rendre la liste anonyme pour son propriétaire',

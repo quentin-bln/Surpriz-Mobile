@@ -5,15 +5,12 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="4f49cf01-fad5-4f18-b5a7-1ca7a12aeb16" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/app/(tabs)/wishlist/invite/[uuid].tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/components/ui/invite-modal.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/caches/deviceStreaming.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/caches/deviceStreaming.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/php.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/php.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/(tabs)/gift/_layout.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/(tabs)/gift/_layout.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/(tabs)/wishlist/_layout.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/(tabs)/wishlist/_layout.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/(tabs)/wishlist/edit.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/(tabs)/wishlist/edit.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/(tabs)/wishlist/show.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/(tabs)/wishlist/show.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/api/wishlist.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/api/wishlist.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/components/ui/card.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/components/ui/card.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/(tabs)/wishlist/create.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/(tabs)/wishlist/create.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/(tabs)/wishlist/index.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/(tabs)/wishlist/index.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lang/fr.ts" beforeDir="false" afterPath="$PROJECT_DIR$/lang/fr.ts" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -63,7 +60,9 @@
     &quot;RunOnceActivity.readMode.enableVisualFormatting&quot;: &quot;true&quot;,
     &quot;cf.first.check.clang-format&quot;: &quot;false&quot;,
     &quot;cidr.known.project.marker&quot;: &quot;true&quot;,
+    &quot;dart.analysis.tool.window.visible&quot;: &quot;false&quot;,
     &quot;git-widget-placeholder&quot;: &quot;f4__bq&quot;,
+    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
     &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
     &quot;last_opened_file_path&quot;: &quot;C:/Users/blain/PhpstormProjects/mobile-surpriz&quot;,
     &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
@@ -71,7 +70,8 @@
     &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
     &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
     &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;inlay.hints&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.pluginManager&quot;,
+    &quot;show.migrate.to.gradle.popup&quot;: &quot;false&quot;,
     &quot;ts.external.directory.path&quot;: &quot;C:\\Users\\blain\\PhpstormProjects\\mobile-surpriz\\node_modules\\typescript\\lib&quot;,
     &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
@@ -118,6 +118,12 @@
       <workItem from="1770710908216" duration="5280000" />
       <workItem from="1770797765769" duration="11287000" />
       <workItem from="1770887396870" duration="4610000" />
+      <workItem from="1772392650166" duration="3274000" />
+      <workItem from="1776786281266" duration="255000" />
+      <workItem from="1776789979626" duration="437000" />
+      <workItem from="1777194051001" duration="9000" />
+      <workItem from="1777487206448" duration="3668000" />
+      <workItem from="1783068498614" duration="49000" />
     </task>
     <servers />
   </component>

@@ -56,7 +56,7 @@ export default function CreateWishlist() {
         <SafeAreaView style={{ flex: 1, backgroundColor: '#F3F4F6' }}>
             <ScrollView contentContainerStyle={{ padding: 20 }}>
 
-                <Text style={styles.mainTitle}>{t('wishlist.details')}</Text>
+                <Text style={styles.mainTitle}>{t('wishlist.create')}</Text>
 
                 <View style={styles.card}>
 
